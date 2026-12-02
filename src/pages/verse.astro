@@ -53,23 +53,10 @@ const placeholder = {
 
     <p class="foot"><span data-verse-translation>{placeholder.translation}</span> · A new verse every day</p>
 
-    <section class="fix" aria-labelledby="fix-heading">
-      <h3 id="fix-heading">Bracelet from gdbracelets.com stopped working?</h3>
-      <p>
-        Many NFC Bible verse bracelets were programmed to open gdbracelets.com, which has gone offline.
-        If your bracelet's chip isn't locked, you can point it here in about a minute and get a new verse every day.
-      </p>
-      <ol>
-        <li>Install the free <strong>NFC Tools</strong> app (iPhone or Android).</li>
-        <li>Tap <strong>Read</strong> and hold your phone to the bracelet. It needs to say <strong>Writable: Yes</strong>.</li>
-        <li>Tap <strong>Write</strong> → <strong>Add a record</strong> → <strong>URL/URI</strong> and enter <code>https://031600.xyz/verse</code>.</li>
-        <li>Tap <strong>Write</strong>, hold your phone to the bracelet, then tap it again to test.</li>
-      </ol>
-      <p class="fix-note">
-        Don't use "Lock tag" (it's permanent). Not affiliated with gdbracelets.com or any seller.{" "}
-        <a href="https://github.com/kungpao42/nfc-bible-verse">Code and instructions on GitHub</a>.
-      </p>
-    </section>
+    <p class="fix">
+      gdbracelets.com bracelet stopped working?{" "}
+      <a href="https://github.com/kungpao42/nfc-bible-verse#have-a-bracelet-that-stopped-working">Here's how to point it to this page</a>.
+    </p>
   </main>
 
   <script is:inline>
@@ -247,33 +234,11 @@ const placeholder = {
   .share svg { color: var(--accent); }
 
   .fix {
-    width: 100%;
-    max-width: 46rem;
-    margin-top: clamp(1rem, 4vw, 2.5rem);
-    padding: clamp(1.2rem, 4vw, 1.75rem) clamp(1.2rem, 5vw, 2.25rem);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--ink);
-    border-top: 1px solid var(--card-border);
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
   }
-  .fix h3 {
-    margin: 0 0 0.5rem;
-    font-family: var(--sans);
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
-    font-weight: 600;
-  }
-  .fix p { margin: 0 0 0.75rem; color: color-mix(in srgb, var(--ink) 82%, transparent); }
-  .fix ol { margin: 0 0 0.9rem; padding-left: 1.3rem; }
-  .fix li { margin-bottom: 0.35rem; padding-left: 0.2rem; }
-  .fix li::marker { color: var(--accent); font-weight: 600; }
-  .fix code {
-    font-size: 0.88em;
-    padding: 0.1em 0.35em;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    word-break: break-all;
-  }
-  .fix .fix-note { font-size: 0.82rem; color: var(--muted); margin: 0; }
   .fix a { color: var(--accent); text-underline-offset: 2px; }
 
   .foot {
