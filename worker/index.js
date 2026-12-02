@@ -147,13 +147,32 @@ function prettyDay(day) {
   });
 }
 
+// Search-result title: the day's verse, plus the gdbracelets.com fix for people searching for it.
+// Google shows ~60 characters; drop "Verse of the Day" for long references so the fix stays visible.
+export function seoTitle(v) {
+  const full = `${v.reference} · Verse of the Day | gdbracelets.com Fix`;
+  return full.length <= 60 ? full : `${v.reference} | gdbracelets.com Fix`;
+}
+
+// Search-result description (~155 chars): the verse, trimmed if needed, then the fix.
+const FIX_LINE = "gdbracelets.com offline? Reprogram your NFC Bible verse bracelet to 031600.xyz/verse.";
+export function seoDescription(v, max = 160) {
+  const room = max - FIX_LINE.length - `“” — ${v.reference}. `.length;
+  let text = v.text;
+  if (text.length > room) {
+    text = text.slice(0, Math.max(0, room - 1)).replace(/\s+\S*$/, "") + "…";
+  }
+  return `“${text}” — ${v.reference}. ${FIX_LINE}`;
+}
+
 // Fill the Astro template's [data-*] slots with the verse.
 function fillTemplate(response, v) {
   const linesHtml = v.lines.map((l) => `<span class="line">${esc(l)}</span>`).join("");
   const share = `“${v.text}” — ${v.reference} (${v.translation.id.toUpperCase()})`;
   return new HTMLRewriter()
-    .on("title", { element: (e) => e.setInnerContent(`${v.reference} · Verse of the Day`) })
-    .on('meta[name="description"], meta[property="og:description"]', { element: (e) => e.setAttribute("content", v.text) })
+    .on("title", { element: (e) => e.setInnerContent(seoTitle(v)) })
+    .on('meta[name="description"]', { element: (e) => e.setAttribute("content", seoDescription(v)) })
+    .on('meta[property="og:description"]', { element: (e) => e.setAttribute("content", v.text) })
     .on('meta[property="og:title"]', { element: (e) => e.setAttribute("content", v.reference) })
     .on("[data-verse-text]", { element: (e) => e.setInnerContent(linesHtml, { html: true }) })
     .on("[data-verse-ref]", { element: (e) => e.setInnerContent(v.reference) })
